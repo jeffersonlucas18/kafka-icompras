@@ -1,5 +1,7 @@
 package io.github.cursos.icompras.pedido.service;
 
+import io.github.cursos.icompras.pedido.model.Pedido;
+import io.github.cursos.icompras.pedido.model.record.PedidoRecord;
 import io.github.cursos.icompras.pedido.repository.ItemPedidoRepository;
 import io.github.cursos.icompras.pedido.repository.PedidoRepository;
 import io.github.cursos.icompras.pedido.validator.PedidoValidator;
@@ -14,5 +16,8 @@ public class PedidoService {
     private final PedidoRepository pedidoRepository;
     private final PedidoValidator pedidoValidator;
 
+    public Pedido criarPedido(Pedido pedidoRecord) {
+        return null;
+    }
 
 }
