@@ -7,6 +7,7 @@ import lombok.NoArgsConstructor;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Data
 @Table(name = "pedidos")
@@ -41,4 +42,10 @@ public class Pedido {
 
     @Column(name = "url_nf", columnDefinition = "text")
     private String urlNf;
+
+    @Transient
+    private DadosPagamentos dadosPagamento;
+
+    @OneToMany(mappedBy = "codigoPedido")
+    private List<ItemPedido> itens;
 }

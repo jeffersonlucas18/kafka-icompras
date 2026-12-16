@@ -17,7 +17,7 @@ public class ItemPedido {
     private Long codigo;
 
     @Column(name = "codigo_pedido", nullable = false)
-    private String pedido;
+    private String codigoPedido;
 
     @Column(name = "codigo_produto", nullable = false)
     private Long codigoProduto;
