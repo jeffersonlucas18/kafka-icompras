@@ -16,8 +16,9 @@ public class ItemPedido {
     @Column(name = "codigo", nullable = false)
     private Long codigo;
 
-    @Column(name = "codigo_pedido", nullable = false)
-    private String codigoPedido;
+    @JoinColumn(name = "codigo_pedido", nullable = false)
+    @ManyToOne
+    private Pedido pedido;
 
     @Column(name = "codigo_produto", nullable = false)
     private Long codigoProduto;

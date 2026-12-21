@@ -10,7 +10,7 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 @Data
-@Table(name = "pedidos")
+@Table(name = "pedido")
 @Entity
 @NoArgsConstructor
 public class Pedido {
@@ -46,6 +46,6 @@ public class Pedido {
     @Transient
     private DadosPagamentos dadosPagamento;
 
-    @OneToMany(mappedBy = "codigoPedido")
+    @OneToMany(mappedBy = "pedido")
     private List<ItemPedido> itens;
 }

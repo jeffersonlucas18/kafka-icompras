@@ -17,7 +17,9 @@ public class PedidoService {
     private final PedidoValidator pedidoValidator;
 
     public Pedido criarPedido(Pedido pedidoRecord) {
-        return null;
+        pedidoRepository.save(pedidoRecord);
+        itemPedidoRepository.saveAll(pedidoRecord.getItens());
+        return pedidoRecord;
     }
 
 }
