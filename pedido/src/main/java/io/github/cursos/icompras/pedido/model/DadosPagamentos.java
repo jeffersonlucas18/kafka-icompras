@@ -6,6 +6,6 @@ import lombok.Data;
 @Data
 public class DadosPagamentos {
     private String dados;
-    private TipoPagamentoEnum tipoPagamentoEnum;
+    private TipoPagamentoEnum tipoPagamento;
 
 }
