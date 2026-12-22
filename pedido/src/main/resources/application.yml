@@ -17,3 +17,13 @@ spring:
 
 server:
   port: 8080
+
+icompra:
+  pedidos:
+    clients:
+      produtos:
+        name: 'produtos'
+        url: "http://localhost:8081/produtos"
+      clientes:
+        name: 'clientes'
+        url: "http://localhost:8082/clientes"
