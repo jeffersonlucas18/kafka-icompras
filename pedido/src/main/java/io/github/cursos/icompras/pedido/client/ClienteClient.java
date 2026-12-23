@@ -8,6 +8,6 @@ import org.springframework.web.bind.annotation.PathVariable;
 
 @FeignClient(name = "${icompra.pedidos.clients.clientes.name}", url = "${icompra.pedidos.clients.clientes.url}")
 public interface ClienteClient {
-    @GetMapping("/clientes/{codigo}.json")
+    @GetMapping("/{codigo}.json")
     ResponseEntity<ClienteRepresentation> obterCliente(@PathVariable Long codigo);
 }

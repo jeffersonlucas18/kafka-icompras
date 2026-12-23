@@ -2,7 +2,9 @@ package io.github.cursos.icompras.pedido.controller;
 
 
 import io.github.cursos.icompras.pedido.model.mappers.PedidoMapper;
+import io.github.cursos.icompras.pedido.model.record.ErrorRespostaRecord;
 import io.github.cursos.icompras.pedido.model.record.PedidoRecord;
+import io.github.cursos.icompras.pedido.model.validators.ValidatorExecption;
 import io.github.cursos.icompras.pedido.service.PedidoService;
 import lombok.RequiredArgsConstructor;
 import org.apache.coyote.Response;
@@ -22,8 +24,13 @@ public class PedidoController {
 
     @PostMapping("/salvar.json")
     public ResponseEntity<Object> criar(@RequestBody PedidoRecord pedidoRecord) {
-        var pedido = pedidoMapper.map(pedidoRecord);
-        var novo = pedidoService.criarPedido(pedido);
-        return ResponseEntity.ok(novo);
+        try {
+            var pedido = pedidoMapper.map(pedidoRecord);
+            var novo = pedidoService.criarPedido(pedido);
+            return ResponseEntity.ok(novo);
+        } catch (ValidatorExecption e) {
+            var error = new ErrorRespostaRecord("Error validacao", e.getField(), e.getMessage());
+            return ResponseEntity.badRequest().body(error);
+        }
     }
 }
